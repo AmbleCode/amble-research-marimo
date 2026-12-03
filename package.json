@@ -1,0 +1,37 @@
+{
+  "name": "amble-research-marimo",
+  "version": "0.1.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "amble-plugin.json",
+    "tsconfig.json",
+    "OVERVIEW.md",
+    "README.md",
+    "NOTICE.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client",
+    "server",
+    "shared",
+    "!**/*.test.*",
+    "!**/screenshots/**",
+    "!server/live-smoke.mts",
+    "LICENSE",
+    "assets",
+    "LICENSE-PASEO.txt"
+  ],
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.mts",
+    "test:browser": "vitest run --config vitest.browser.config.mts"
+  },
+  "peerDependencies": {
+    "@amble/plugin": "0.11.2",
+    "@tanstack/react-query": "^5.0.0",
+    "react": "~19.1.0",
+    "react-native": ">=0.81.5",
+    "zod": "^4.4.3"
+  }
+}

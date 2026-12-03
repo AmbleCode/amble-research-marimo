@@ -1,0 +1,65 @@
+{
+  "task": "marimo-ui-refresh-20261105",
+  "evidenceType": "browser-fixture",
+  "source": "actual plugin components, SDK contexts, React Native web, foundation theme colors; mocked Owner RPC, no real marimo process",
+  "test": "client/notebooks.browser.test.mts",
+  "result": "4/4 pass, one worker, final run 7.77s",
+  "sourceHashes": {
+    "client/notebooks.tsx": "61c4d643e7bf74f42b05e017c37a14cf7a36728a75fccf00c7fa7ee12d700cc8",
+    "client/notebook-controls.tsx": "95a1444ceb0bca402f3226165d7acd9b1e061b19006702246f05ef448f47f31c",
+    "client/styles.ts": "6de0e1205fb311cbe3ae8723d57fe3272ebc7a5216446ccf1be607e13db4b8f6",
+    "client/use-notebooks.ts": "57407adca1b40501a2a9ef9c36b610b967b5fb9f0ff603f98802bc370a168690",
+    "client/notebooks.browser.test.mts": "ecefe422bab38d2778d6a6b1f68f23cb28093d8a252c0a5157527e4feacd91dd",
+    "vitest.browser.config.mts": "b8321594674554a7b0ca8a24d0a59e7a2863b76d461e17381a5dca9da442b975"
+  },
+  "images": [
+    {
+      "path": "client/screenshots/desktop.png",
+      "theme": "dark",
+      "width": 900,
+      "height": 1160,
+      "sha256": "97cea53bf7bf01f87b074fe8602039f334e0729297bb429cab752a3031e9b6e4"
+    },
+    {
+      "path": "client/screenshots/compact.png",
+      "theme": "dark",
+      "width": 360,
+      "height": 1211,
+      "sha256": "0f887977eab481d1881a3f95212f09acf3d207dcdf59ba3b9bf32b5746f36373"
+    },
+    {
+      "path": "client/screenshots/error.png",
+      "theme": "dark",
+      "width": 360,
+      "height": 1349,
+      "sha256": "1dbf9d608dcbedb161986d1e28da20a2679f7fa8ea2ca8045e0e5c2c00067e12"
+    },
+    {
+      "path": "client/screenshots/empty.png",
+      "theme": "dark",
+      "width": 360,
+      "height": 1105,
+      "sha256": "e44390a90d45be3854939ccf4bd13c5f88c6fa156878b1c71ba778ff919df939"
+    },
+    {
+      "path": "client/screenshots/setup.png",
+      "theme": "dark",
+      "width": 900,
+      "height": 1496,
+      "sha256": "c8b59dc6bc672742a9c156e6e38b7cca0b050486276da281fdbd5ac96e010155"
+    },
+    {
+      "path": "client/screenshots/compact-light-large-text.png",
+      "theme": "light",
+      "width": 296,
+      "height": 3180,
+      "sha256": "3d0e9d51793ac40285d71a2eeab922b5f139eb453ab389b2032d00990b9b500b"
+    }
+  ],
+  "scrapbookRegistration": "pending coordinator; edits restricted to plugin subtree",
+  "limits": [
+    "not installed desktop acceptance",
+    "not physical phone evidence",
+    "not remote editor delivery"
+  ]
+}
