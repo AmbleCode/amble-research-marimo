@@ -404,8 +404,8 @@ function Setup({ required, styles }: { required: boolean; styles: NotebookStyles
         <View style={styles.panel}>
           <Text style={styles.text}>Prepare the computer running this workspace</Text>
           <Text style={styles.muted}>
-            Install Python on the selected computer and make its executable available on Amble&apos;s
-            PATH. In that Python environment, install marimo from a terminal:
+            Install Python on the selected computer and make its executable available on
+            Amble&apos;s PATH. In that Python environment, install marimo from a terminal:
           </Text>
           <Text selectable style={styles.text}>
             Windows: python.exe -m pip install marimo

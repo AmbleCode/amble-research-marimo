@@ -1,6 +1,6 @@
 # marimo notebooks
 
-An optional Amble (formerly Amble) workspace panel for discovering existing marimo Python notebooks,
+An optional Amble workspace panel for discovering existing marimo Python notebooks,
 starting and stopping a notebook server, and opening the upstream editor on the
 same desktop. Notebook controls work through the existing Owner plugin RPC on
 paired clients. Remote and phone editor delivery is unavailable in this plugin.

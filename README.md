@@ -1,4 +1,4 @@
-# marimo notebooks for Amble (formerly Amble)
+# marimo notebooks for Amble
 
 This optional directory plugin adds **Notebooks** to an existing workspace and
 **Open marimo notebooks** to its Command Center. It discovers existing marimo
@@ -148,8 +148,8 @@ Settled themed captures: [desktop](client/screenshots/desktop.png),
 [compact](client/screenshots/compact.png), [error](client/screenshots/error.png).
 The [UI refresh record](docs/implementation/marimo-ui-refresh-20261105.md) maps
 retained controls and records source-browser validation and remaining limits.
-The coordinator's [implementation record](../../../docs/implementation/research-extensions-20261016.md)
-and [release ledger](../../../docs/releases/release-test-ledger.md) own all attempts
+The coordinator's implementation record
+and release ledger own all attempts
 and exact input-bound validation. No host navigation, permission or shared protocol
 implementation was changed in this plugin subtree.
 
