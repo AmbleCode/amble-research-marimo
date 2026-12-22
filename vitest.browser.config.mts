@@ -1,10 +1,15 @@
+import { realpathSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";
-const app = fileURLToPath(new URL("../../", import.meta.url));
+
+// Same layout as vitest.config.mts: node_modules links to the host's app/node_modules.
+const host = (name: string) => realpathSync(path.resolve("node_modules/@getpaseo", name, "src"));
+const modules = realpathSync(path.resolve("node_modules"));
+const sdk = host("plugin");
+
 export default defineConfig({
-  root: app,
+  root: path.resolve("."),
   esbuild: { jsx: "automatic" },
   optimizeDeps: {
     include: [
@@ -15,32 +20,29 @@ export default defineConfig({
       "react-native",
       "use-sync-external-store/shim/with-selector",
       "zod",
-      "@amble/highlight",
+      "@getpaseo/highlight",
+      "i18next",
+      "@codemirror/language",
+      "@lezer/highlight",
+      "@lezer/common",
+      "@lezer/lr",
     ],
   },
   resolve: {
     alias: [
-      {
-        find: "@amble/plugin/client/host",
-        replacement: path.join(app, "packages/plugin/src/client/host.ts"),
-      },
-      {
-        find: "@amble/plugin/client",
-        replacement: path.join(app, "packages/plugin/src/client/index.ts"),
-      },
-      { find: /^@amble\/plugin$/, replacement: path.join(app, "packages/plugin/src/index.ts") },
-      {
-        find: "react-native",
-        replacement: path.join(app, "node_modules/react-native-web/dist/index.js"),
-      },
-      { find: "@", replacement: path.join(app, "packages/app/src") },
-      { find: /^react$/, replacement: path.join(app, "node_modules/react") },
-      { find: /^react-dom/, replacement: path.join(app, "node_modules/react-dom") },
+      { find: "@amble/plugin/client/host", replacement: path.join(sdk, "client/host.ts") },
+      { find: "@amble/plugin/client", replacement: path.join(sdk, "client/index.ts") },
+      { find: /^@amble\/plugin$/, replacement: path.join(sdk, "index.ts") },
+      { find: "react-native", replacement: path.join(modules, "react-native-web/dist/index.js") },
+      { find: /^@amble-host\/app\//, replacement: `${host("app")}/` },
+      { find: "@", replacement: host("app") },
+      { find: /^react$/, replacement: path.join(modules, "react") },
+      { find: /^react-dom/, replacement: path.join(modules, "react-dom") },
     ],
   },
   test: {
     maxWorkers: 1,
-    include: ["plugin-examples/research-marimo/client/notebooks.browser.test.mts"],
+    include: ["client/notebooks.browser.test.mts"],
     browser: {
       enabled: true,
       provider: playwright({

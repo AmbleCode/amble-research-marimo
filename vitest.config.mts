@@ -1,14 +1,25 @@
-import { fileURLToPath } from "node:url";
+import { realpathSync } from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vitest/config";
-const app = (file: string) => fileURLToPath(new URL(`../../${file}`, import.meta.url));
+
+// The host ships its plugin SDK and client as workspace packages that are not built in a fresh
+// checkout, so load their TypeScript source. node_modules is a link to the host's app/node_modules
+// (see .github/workflows/test.yml).
+const host = (name: string) => realpathSync(path.resolve("node_modules/@getpaseo", name, "src"));
+const sdk = host("plugin");
+
 export default defineConfig({
-  root: app(""),
   resolve: {
     alias: [
-      { find: /^@amble\/plugin$/, replacement: app("packages/plugin/src/index.ts") },
-      { find: "@amble/plugin/server", replacement: app("packages/plugin/src/server/index.ts") },
-      { find: /^@amble\/client$/, replacement: app("packages/client/src/index.ts") },
+      { find: /^@amble\/plugin$/, replacement: path.join(sdk, "index.ts") },
+      { find: /^@amble\/plugin\/(server|client)$/, replacement: `${sdk}/$1/index.ts` },
+      { find: /^@amble\/client$/, replacement: path.join(host("client"), "index.ts") },
     ],
   },
-  test: { include: ["plugin-examples/research-marimo/server/*.test.ts"], maxWorkers: 1 },
+  test: {
+    include: ["server/**/*.test.ts", "shared/**/*.test.ts", "client/**/*.test.{ts,tsx}"],
+    exclude: ["**/*.browser.test.*", "node_modules/**"],
+    maxWorkers: 1,
+    testTimeout: 60_000,
+  },
 });

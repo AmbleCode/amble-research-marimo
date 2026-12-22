@@ -266,7 +266,13 @@ export function createNotebookProcess(overrides: Partial<ProcessRuntime> = {}): 
       child.stdin?.end(`${token}\n`);
       const deadline = Date.now() + 10000;
       while (Date.now() < deadline && state === "starting") {
-        if ((await runtime.ready(port, token)) && child.exitCode === null && !child.killed) {
+        // A late "ready" answer must not overwrite a failure reported while the check was in flight.
+        if (
+          (await runtime.ready(port, token)) &&
+          state === "starting" &&
+          child.exitCode === null &&
+          !child.killed
+        ) {
           state = "running";
           return;
         }
