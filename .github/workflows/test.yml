@@ -44,6 +44,20 @@ jobs:
           set -euo pipefail
           npm install --global npm@11.18.0 --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the host packages the tests load
+        working-directory: amble/app
+        # The default 2 GiB compiler heap is too small for the declaration builds.
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: |
+          set -euo pipefail
+          npm run postinstall
+          node node_modules/esbuild/install.js
+          node packages/server/node_modules/esbuild/install.js
+          npm run build:protocol
+          npm run build:client
+          npm run build:plugin
+          npm run build:highlight
       - name: Link the host packages and run the tests
         working-directory: addon
         run: |
