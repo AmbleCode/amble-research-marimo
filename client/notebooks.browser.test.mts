@@ -6,8 +6,8 @@ import type { PluginWorkspaceSnapshot } from "@amble/plugin";
 import type { NotebookStatus } from "../shared/notebooks";
 import { test, expect, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { darkTheme, lightTheme } from "../../../packages/app/src/styles/theme";
-import { toPluginTheme } from "../../../packages/app/src/plugins/theme";
+import { darkTheme, lightTheme } from "@amble-host/app/styles/theme";
+import { toPluginTheme } from "@amble-host/app/plugins/theme";
 import { NotebookPanel, type NotebookDrafts } from "./notebooks";
 
 const notebook = "notebooks/long-research-analysis-with-readable-workspace-context.py";

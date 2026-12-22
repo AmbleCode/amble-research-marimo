@@ -1,14 +1,29 @@
-import { fileURLToPath } from "node:url";
+import { realpathSync } from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vitest/config";
-const app = (file: string) => fileURLToPath(new URL(`../../${file}`, import.meta.url));
+
+// The host app workspace. node_modules is a link to its node_modules (see .github/workflows/test.yml),
+// so its parent is the app, and the plugin SDK source sits in packages/plugin/src. The SDK is not built
+// in a fresh checkout, so the tests load that TypeScript source under every name an add-on may use.
+const app = path.dirname(realpathSync(path.resolve("node_modules")));
+const sdk = path.join(app, "packages/plugin/src");
+const sdkAliases = [
+  { find: /^@(?:amble|getpaseo|lyre)\/plugin$/, replacement: path.join(sdk, "index.ts") },
+  { find: /^@(?:amble|getpaseo|lyre)\/plugin\/(server|client)$/, replacement: `${sdk}/$1/index.ts` },
+  { find: /^@(?:amble|getpaseo|lyre)\/plugin\/(.+)$/, replacement: `${sdk}/$1.ts` },
+];
+
 export default defineConfig({
-  root: app(""),
   resolve: {
     alias: [
-      { find: /^@amble\/plugin$/, replacement: app("packages/plugin/src/index.ts") },
-      { find: "@amble/plugin/server", replacement: app("packages/plugin/src/server/index.ts") },
-      { find: /^@amble\/client$/, replacement: app("packages/client/src/index.ts") },
+      ...sdkAliases,
+      { find: /^@amble\/client$/, replacement: path.join(app, "packages/client/src/index.ts") },
     ],
   },
-  test: { include: ["plugin-examples/research-marimo/server/*.test.ts"], maxWorkers: 1 },
+  test: {
+    include: ["server/**/*.test.ts", "shared/**/*.test.ts", "client/**/*.test.{ts,tsx}"],
+    exclude: ["**/*.browser.test.*", "node_modules/**"],
+    maxWorkers: 1,
+    testTimeout: 60_000,
+  },
 });
