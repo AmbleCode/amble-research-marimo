@@ -156,7 +156,7 @@ implementation was changed in this plugin subtree.
 The initial real system Python probe on October 16 found Python 3.14 with no
 marimo module, exercising the missing-tool case. An explicitly authorized test
 environment was then prepared separately at `app/output/research-marimo-venv`,
-with **marimo 0.25.1** pinned from official PyPI metadata. This development setup
+with **marimo 0.26.1** pinned from official PyPI metadata. This development setup
 does not change the user's Python environment or the plugin's no-install behavior.
 
 The real default process adapter then passed a Chromium smoke against a disposable

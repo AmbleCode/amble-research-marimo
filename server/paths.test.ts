@@ -70,7 +70,6 @@ test("fixed argv separates filenames from options; process environment excludes 
   ).toEqual({
     PATH: "tools",
     SystemRoot: "win",
-    MARIMO_SKIP_UPDATE_CHECK: "1",
     PYTHONUNBUFFERED: "1",
   });
 });

@@ -57,7 +57,7 @@ export function pythonEnvironment(source: NodeJS.ProcessEnv): NodeJS.ProcessEnv 
   ]);
   for (const [key, value] of Object.entries(source))
     if (retained.has(key.toLowerCase())) env[key] = value;
-  return { ...env, MARIMO_SKIP_UPDATE_CHECK: "1", PYTHONUNBUFFERED: "1" };
+  return { ...env, PYTHONUNBUFFERED: "1" };
 }
 export function editorArgs(file: string, port: number) {
   return [
