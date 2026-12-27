@@ -177,9 +177,9 @@ describe("editor arguments and environment", () => {
       PYTHONSTARTUP: "/evil.py",
     });
     expect(Object.keys(env).sort()).toEqual(
-      ["HOME", "LANG", "MARIMO_SKIP_UPDATE_CHECK", "Path", "PYTHONUNBUFFERED", "TEMP"].sort(),
+      ["HOME", "LANG", "Path", "PYTHONUNBUFFERED", "TEMP"].sort(),
     );
-    expect(env.MARIMO_SKIP_UPDATE_CHECK).toBe("1");
+    expect(env.MARIMO_SKIP_UPDATE_CHECK).toBeUndefined();
   });
 });
 

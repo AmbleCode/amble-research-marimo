@@ -24,7 +24,7 @@ await writeFile(
   file,
   `import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.26.1"
 app = marimo.App()
 
 @app.cell
