@@ -215,11 +215,12 @@ export function createNotebookProcess(overrides: Partial<ProcessRuntime> = {}): 
       state = "starting";
       // No notebook code executes in this probe. -I prevents a project marimo.py shadowing the
       // installed tool.
-      const probe = async (python: string) => {
+      // The first run of the bundled copy compiles its modules, so it gets longer.
+      const probe = async (python: string, timeout = 5000) => {
         await runtime.exec(python, ["-I", "-m", "marimo", "--version"], {
           env,
           shell: false,
-          timeout: 20_000,
+          timeout,
           maxBuffer: 4096,
         });
         return python;
@@ -227,10 +228,10 @@ export function createNotebookProcess(overrides: Partial<ProcessRuntime> = {}): 
       // The person's own Python with marimo wins, so their packages are available.
       const executable = await runtime
         .python()
-        .then(probe)
+        .then((python) => probe(python))
         .catch(async () => {
           const bundled = await runtime.bundled();
-          return bundled ? probe(bundled) : Promise.reject(new Error("no Python"));
+          return bundled ? probe(bundled, 60_000) : Promise.reject(new Error("no Python"));
         })
         .catch(() => {
           state = "failed";
