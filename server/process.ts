@@ -176,6 +176,8 @@ export async function responds(port: number, token: string): Promise<boolean> {
 }
 interface ProcessRuntime {
   python: typeof resolvePython;
+  /** The Python with marimo that arrived with the add-on, if this Amble sent one. */
+  bundled(): Promise<string | null>;
   exec: typeof execCommand;
   spawn: typeof spawnProcess;
   terminate: typeof terminateProcess;
@@ -188,6 +190,7 @@ interface ProcessRuntime {
 export function createNotebookProcess(overrides: Partial<ProcessRuntime> = {}): NotebookProcess {
   const runtime: ProcessRuntime = {
     python: resolvePython,
+    bundled: async () => null,
     exec: execCommand,
     spawn: spawnProcess,
     terminate: terminateProcess,
@@ -210,22 +213,31 @@ export function createNotebookProcess(overrides: Partial<ProcessRuntime> = {}): 
     status: () => state,
     async start(root, file) {
       state = "starting";
-      let executable;
-      try {
-        executable = await runtime.python();
-        // No notebook code executes in this probe. -I prevents a project marimo.py shadowing the installed tool.
-        await runtime.exec(executable, ["-I", "-m", "marimo", "--version"], {
+      // No notebook code executes in this probe. -I prevents a project marimo.py shadowing the
+      // installed tool.
+      const probe = async (python: string) => {
+        await runtime.exec(python, ["-I", "-m", "marimo", "--version"], {
           env,
           shell: false,
-          timeout: 5000,
+          timeout: 20_000,
           maxBuffer: 4096,
         });
-      } catch {
-        state = "failed";
-        throw new Error(
-          "MARIMO_TOOL_MISSING: Install Python and marimo in the selected computer's Python environment, then retry. Amble does not install packages.",
-        );
-      }
+        return python;
+      };
+      // The person's own Python with marimo wins, so their packages are available.
+      const executable = await runtime
+        .python()
+        .then(probe)
+        .catch(async () => {
+          const bundled = await runtime.bundled();
+          return bundled ? probe(bundled) : Promise.reject(new Error("no Python"));
+        })
+        .catch(() => {
+          state = "failed";
+          throw new Error(
+            "MARIMO_TOOL_MISSING: Install Python and marimo in the selected computer's Python environment, then retry. Amble does not install packages.",
+          );
+        });
       port = await runtime.port();
       // Recheck execution metadata after tool probing; project reads remain with the SDK gateway.
       const target = await runtime.validate(
