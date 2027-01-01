@@ -8,7 +8,7 @@ keeps responsibility for notebook editing, widgets, plots, saving and kernel wor
 
 The source package includes its Apache-2.0 `LICENSE` and the
 retained foundation notices. Successor package checks, public download and
-installed-app acceptance remain pending; no Python or marimo runtime is bundled.
+installed-app acceptance remain pending; on Amble 0.2.10 or newer, Python and marimo arrive when the add-on is installed.
 
 The editor opens in Amble's desktop workspace browser **on the computer running
 marimo**. Paired Owner clients, including phones, can discover notebooks and use
@@ -25,13 +25,14 @@ facade. The manifest accepts `>=0.11.2 <0.12.0`; older `0.11.2` hosts without th
 facade fail closed with **Update Amble**, rather than reading files through a
 different route. The client and daemon both need a compatible plugin runtime.
 
-On the selected computer, prepare Python and marimo yourself using the
-[marimo installation guide](https://docs.marimo.io/getting_started/installation/).
-Python must be an installed executable on the daemon's PATH: `python.exe` on
+Amble 0.2.10 or newer downloads a Python with marimo as part of installing this add-on, and it is
+used when the computer has none. To use your own packages, prepare Python and marimo yourself with the
+[marimo installation guide](https://docs.marimo.io/getting_started/installation/); that one wins.
+Your own Python must be an installed executable on the daemon's PATH: `python.exe` on
 Windows or `python3` elsewhere. Windows App Execution Aliases are skipped. An
 environment's Python can be selected by placing its executable directory first
 in that host's PATH before starting Amble. The plugin does not change PATH or
-install packages. `-I` isolates module resolution from the notebook directory.
+install packages into your Python. `-I` isolates module resolution from the notebook directory.
 marimo must support `edit`, `--headless`, `--host`, `--port`, `--token`,
 `--token-password-file -`, `--no-sandbox`, and `--skip-update-check`. See the
 [current CLI reference](https://docs.marimo.io/cli/#marimo-edit).

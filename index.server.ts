@@ -2,8 +2,11 @@ import type { PluginServerContext } from "@amble/plugin/server";
 import { registerNotebooks } from "./server/notebooks";
 import { notebookLaunchTarget } from "./server/paths";
 import { createNotebookProcess } from "./server/process";
+import { bundledPython, type RuntimePlaces } from "./server/runtime";
 
 export default function contribute(server: PluginServerContext) {
+  // Read structurally: these are typed only in newer @amble/plugin builds.
+  const bundled = bundledPython((server as { host?: RuntimePlaces }).host ?? {});
   return registerNotebooks(server, {
     files(context, scope) {
       const gateway = context.amble.files;
@@ -32,6 +35,6 @@ export default function contribute(server: PluginServerContext) {
         launchTarget: notebookLaunchTarget,
       };
     },
-    createProcess: createNotebookProcess,
+    createProcess: () => createNotebookProcess({ bundled }),
   });
 }

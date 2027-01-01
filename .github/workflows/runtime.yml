@@ -1,0 +1,61 @@
+name: Notebook runtime
+
+# Builds the Python-with-marimo archives Amble downloads with this add-on: a pinned
+# python-build-standalone release with marimo installed into it, one per computer type.
+# Publishes nothing; the archives are workflow artifacts. Uses no secrets.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/runtime.yml]
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_RELEASE: "20261215"
+  PYTHON_VERSION: "3.13.18"
+  MARIMO_VERSION: "0.26.1"
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, runner: ubuntu-24.04, triple: x86_64-unknown-linux-gnu, sha256: ff74eb4cbfedf13968cb04545b4626bbcd1c05bf976f7dbaa625cb5143ef44b7 }
+          - { name: linux-arm64, runner: ubuntu-24.04-arm, triple: aarch64-unknown-linux-gnu, sha256: 6ba18019c976442543df14609e3c8d32943a85dff417900cea3fc9290a61748d }
+          - { name: macos-arm64, runner: macos-15, triple: aarch64-apple-darwin, sha256: d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8 }
+          - { name: macos-x64, runner: macos-15-intel, triple: x86_64-apple-darwin, sha256: f42a1c210e73a27dcbecb5bafc0ef6733b5d9f2606c73fc714ecef3e3428cfc0 }
+          - { name: windows-x64, runner: windows-2025, triple: x86_64-pc-windows-msvc, sha256: 8eeb270d51cc9cd544cb6c314719f170b251859b61016ec7915494d016ef5932 }
+    steps:
+      - name: Build and check the archive
+        shell: bash
+        env:
+          TRIPLE: ${{ matrix.triple }}
+          SHA256: ${{ matrix.sha256 }}
+          NAME: ${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          file="cpython-$PYTHON_VERSION+$PYTHON_RELEASE-$TRIPLE-install_only_stripped.tar.gz"
+          curl -fsSL --retry 3 -o python.tar.gz \
+            "https://github.com/astral-sh/python-build-standalone/releases/download/$PYTHON_RELEASE/${file/+/%2B}"
+          if command -v sha256sum > /dev/null; then actual="$(sha256sum python.tar.gz)"; else actual="$(shasum -a 256 python.tar.gz)"; fi
+          [[ "${actual%% *}" == "$SHA256" ]] || { echo "REFUSED: Python archive checksum"; exit 1; }
+          tar -xzf python.tar.gz
+          python=python/bin/python3
+          [[ "$RUNNER_OS" != Windows ]] || python=python/python.exe
+          "$python" -m pip install --no-cache-dir --only-binary=:all: "marimo==$MARIMO_VERSION"
+          "$python" -I -m marimo --version
+          tar -czf "marimo-runtime-$MARIMO_VERSION-$NAME.tar.gz" python
+          # The archive must still run after being unpacked somewhere else.
+          mkdir moved && tar -xzf "marimo-runtime-$MARIMO_VERSION-$NAME.tar.gz" -C moved
+          "moved/$python" -I -m marimo --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: marimo-runtime-*.tar.gz
+          if-no-files-found: error
+          retention-days: 7

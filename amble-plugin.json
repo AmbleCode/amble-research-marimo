@@ -3,5 +3,46 @@
   "requirements": {
     "amble": ">=0.11.2 <1.0.0"
   },
-  "icon": "assets/icon.png"
+  "icon": "assets/icon.png",
+  "installFiles": [
+    {
+      "name": "runtime.tar.gz",
+      "platform": "linux",
+      "arch": "x64",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/download/runtime-marimo-0.26.1/marimo-runtime-0.26.1-linux-x64.tar.gz",
+      "sha256": "d402ed129e79dfa49e00598c65396087eb781b4d2c0a33abca91519dbceb6b6c",
+      "bytes": 91533642
+    },
+    {
+      "name": "runtime.tar.gz",
+      "platform": "linux",
+      "arch": "arm64",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/download/runtime-marimo-0.26.1/marimo-runtime-0.26.1-linux-arm64.tar.gz",
+      "sha256": "c0c46f6f80ecda41bf3d1ab9df69d6ec5366422e570bac663633f966181f43d4",
+      "bytes": 87159205
+    },
+    {
+      "name": "runtime.tar.gz",
+      "platform": "darwin",
+      "arch": "arm64",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/download/runtime-marimo-0.26.1/marimo-runtime-0.26.1-macos-arm64.tar.gz",
+      "sha256": "36909a8b057b6e6b61f8b9a3960465d7f618e3b64111b5b5fbe355a0ac3a55c0",
+      "bytes": 82269948
+    },
+    {
+      "name": "runtime.tar.gz",
+      "platform": "darwin",
+      "arch": "x64",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/download/runtime-marimo-0.26.1/marimo-runtime-0.26.1-macos-x64.tar.gz",
+      "sha256": "f5e53f8220dbae00a5e5802f9f91480e86c20bd33035a734ff1e0ffdc3f6991e",
+      "bytes": 81904176
+    },
+    {
+      "name": "runtime.tar.gz",
+      "platform": "win32",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/download/runtime-marimo-0.26.1/marimo-runtime-0.26.1-windows-x64.tar.gz",
+      "sha256": "936874158567694e07660dadcbcee0d514ec1a39eb2cc4099a5069752e0b3e64",
+      "bytes": 78439024
+    }
+  ]
 }
